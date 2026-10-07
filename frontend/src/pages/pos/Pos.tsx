@@ -276,12 +276,12 @@ const Pos: React.FC = () => {
 
   return (
     <div
-      className="flex flex-col lg:h-screen lg:overflow-hidden"
+      className="flex flex-col lg:h-screen overflow-x-hidden lg:overflow-y-hidden"
       style={{ backgroundColor: '#f8fafc', color: '#1e293b' }}
     >
       <POSHeader />
 
-      <div className="flex flex-col lg:flex-row lg:flex-1 lg:overflow-hidden">
+      <div className="flex flex-col lg:flex-row lg:flex-1 overflow-x-hidden lg:overflow-y-hidden">
         {/* ── Left: Products ── */}
         <main className="flex-1 min-w-0 flex flex-col lg:overflow-hidden">
 

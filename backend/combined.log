@@ -45008,3 +45008,9 @@ Unknown argument `packageId`. Did you mean `package`? Available options are mark
     at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
 2026-08-18 15:59:52 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
 2026-08-18 17:09:26 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-09-30 09:29:44 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-09-30 17:00:38 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-10-01 08:38:53 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-10-01 16:58:22 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-10-06 20:15:58 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-10-06 21:13:17 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
