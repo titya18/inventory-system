@@ -15,7 +15,7 @@ const Skeleton = () => (
 export const ProductGrid = ({ products, loading = false }: { products: POSProduct[]; loading?: boolean }) => {
   if (loading) {
     return (
-      <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(165px, 1fr))' }}>
+      <div className="grid gap-3 w-full min-w-0" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(165px, 1fr))' }}>
         {Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} />)}
       </div>
     );

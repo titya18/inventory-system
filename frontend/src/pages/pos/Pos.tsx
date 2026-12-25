@@ -279,11 +279,24 @@ const Pos: React.FC = () => {
       className="flex flex-col lg:h-screen overflow-x-hidden lg:overflow-y-hidden"
       style={{ backgroundColor: '#f8fafc', color: '#1e293b' }}
     >
+      {/*
+        NOTE: this project's Tailwind pipeline does not recompile new utility
+        classes (src/index.css with @tailwind directives is never imported —
+        all real styling comes from a static prebuilt admin_assets/css/style.css).
+        Arbitrary-value classes like lg:w-[340px] silently do nothing. This
+        plain <style> tag is genuine CSS guaranteed to load regardless.
+      */}
+      <style>{`
+        @media (min-width: 1024px) {
+          .pos-main-content { width: calc(100% - 340px); flex-shrink: 0; }
+          .pos-order-sidebar { width: 340px; flex-shrink: 0; }
+        }
+      `}</style>
       <POSHeader />
 
       <div className="flex flex-col lg:flex-row lg:flex-1 overflow-x-hidden lg:overflow-y-hidden">
         {/* ── Left: Products ── */}
-        <main className="flex-1 min-w-0 flex flex-col lg:overflow-hidden">
+        <main className="pos-main-content w-full flex-shrink-0 min-w-0 flex flex-col lg:overflow-hidden">
 
           {/* Top bar */}
           <div className="px-4 py-3 flex items-center gap-3 flex-shrink-0" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e2e8f0' }}>
@@ -348,7 +361,7 @@ const Pos: React.FC = () => {
           </div>
 
           {/* Category tabs */}
-          <div className="px-4 py-2.5 overflow-y-auto flex-shrink-0" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e2e8f0', maxHeight: 92 }}>
+          <div className="px-4 py-2.5 overflow-y-auto flex-shrink-0 w-full min-w-0" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e2e8f0', maxHeight: 92 }}>
             <CategoryTabs
               categories={categories}
               selectedCategory={selectedCategory}
@@ -369,8 +382,8 @@ const Pos: React.FC = () => {
               : allPackages;
             if (visiblePackages.length === 0) return null;
             return (
-              <div className="px-4 py-2.5 flex-shrink-0" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e2e8f0' }}>
-                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              <div className="px-4 py-2.5 flex-shrink-0 w-full min-w-0" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e2e8f0' }}>
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 w-full min-w-0">
                   {visiblePackages.map((pkg) => (
                     <button
                       key={pkg.id}
@@ -403,7 +416,7 @@ const Pos: React.FC = () => {
           })()}
 
           {/* Product grid */}
-          <div className="flex-1 overflow-y-auto p-4" style={{ backgroundColor: '#f1f5f9' }}>
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 w-full min-w-0" style={{ backgroundColor: '#f1f5f9' }}>
             {!effectiveBranchId ? (
               <div className="flex flex-col items-center justify-center h-64 gap-3 text-gray-300">
                 <GitBranch className="w-12 h-12" />

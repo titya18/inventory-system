@@ -1023,10 +1023,10 @@ const QuotationForm: React.FC = () => {
         const saleType = (quoteSaleType as "RETAIL" | "WHOLESALE") || "RETAIL";
         const result = await explodePackage(packageId, qty, branchId, saleType);
 
-        if (result.maxSellable !== null && result.maxSellable < qty) {
-            toast.error(formatPackageShortageMessage(result.packageName, result.shortages), { position: "top-right", autoClose: 6000 });
-            return null;
-        }
+        // if (result.maxSellable !== null && result.maxSellable < qty) {
+        //     toast.error(formatPackageShortageMessage(result.packageName, result.shortages), { position: "top-right", autoClose: 6000 });
+        //     return null;
+        // }
 
         const newLines: QuotationDetailType[] = [];
         for (const comp of result.components) {

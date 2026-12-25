@@ -106,7 +106,7 @@ export const OrderSidebar = ({ branchId }: OrderSidebarProps) => {
   const total = grandTotal();
 
   return (
-    <aside className="lg:w-[340px] flex-shrink-0 flex flex-col lg:h-full border-t lg:border-t-0 lg:border-l border-gray-200 bg-gray-50">
+    <aside className="pos-order-sidebar flex-shrink-0 flex flex-col lg:h-full border-t lg:border-t-0 lg:border-l border-gray-200 bg-gray-50">
 
       {/* ── Sale type toggle ── */}
       <div className="flex-shrink-0 px-3 py-2 flex gap-1.5" style={{ backgroundColor: '#0f172a' }}>

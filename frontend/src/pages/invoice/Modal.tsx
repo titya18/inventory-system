@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSave, faClose } from "@fortawesome/free-solid-svg-icons";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { getAvailableTrackedItems, getBlockedTrackedItemReasons } from "@/api/invoice";
 import { InvoiceDetailType, ProductTrackedItemType, BlockedTrackedItemReason } from "@/data_types/types";
 import { truncateNumber } from "@/helper/numberFormat";
@@ -186,6 +187,25 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onSubmit, clickData, exc
     run();
   }, [isOpen, isTrackedProduct, clickData?.productVariantId, clickData?.orderItemId, currentBranchId]);
 
+  // Remember the AUTO quantity so switching MANUAL -> AUTO restores it
+  // (MANUAL overwrites quantity with the selected-serial count, often 0).
+  const autoQtyRef = useRef<number>(1);
+  const changeSerialMode = (mode: "AUTO" | "MANUAL") => {
+    if (mode === serialSelectionMode) return;
+    if (mode === "MANUAL") {
+      const current = Number(watch("unitQty") ?? 0);
+      autoQtyRef.current = current > 0 ? current : 1;
+    } else {
+      const restoreQty = autoQtyRef.current > 0 ? autoQtyRef.current : 1;
+      setValue("unitQty", restoreQty as any, { shouldDirty: true, shouldValidate: true });
+      setValue("quantity", restoreQty as any, { shouldDirty: true, shouldValidate: true });
+      if (selectedUnitId) {
+        setValue("baseQty", computeBaseQtyLocal(selectedUnitId, restoreQty) as any, { shouldDirty: true, shouldValidate: true });
+      }
+    }
+    setSerialSelectionMode(mode);
+  };
+
   useEffect(() => {
     if (!isTrackedProduct) return;
     if (serialSelectionMode !== "MANUAL") return;
@@ -296,7 +316,26 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onSubmit, clickData, exc
 
       if (isTrackedProduct && serialSelectionMode === "MANUAL") {
         if (selectedTrackedIds.length === 0) {
-          throw new Error("Please select at least one serial number.");
+          toast.error("Please select at least one serial number.");
+          return;
+        }
+      }
+
+      if (isTrackedProduct && serialSelectionMode === "AUTO") {
+        if (isLoadingTracked) {
+          toast.error("Serial numbers are still loading, please wait.");
+          return;
+        }
+        // The list also includes serials already assigned to this line when editing.
+        const availableCount = availableTrackedItems.length;
+        const requiredQty = Number(baseQty ?? 0);
+        if (availableCount === 0) {
+          toast.error("No serials available in this branch for this product.");
+          return;
+        }
+        if (requiredQty > availableCount) {
+          toast.error(`Not enough serials in stock. Available: ${availableCount}, Required: ${requiredQty}.`);
+          return;
         }
       }
 
@@ -469,7 +508,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onSubmit, clickData, exc
                       <input
                         type="radio"
                         checked={serialSelectionMode === "AUTO"}
-                        onChange={() => setSerialSelectionMode("AUTO")}
+                        onChange={() => changeSerialMode("AUTO")}
                       />
                       <span>Auto take available serial(s)</span>
                     </label>
@@ -478,7 +517,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, onSubmit, clickData, exc
                       <input
                         type="radio"
                         checked={serialSelectionMode === "MANUAL"}
-                        onChange={() => setSerialSelectionMode("MANUAL")}
+                        onChange={() => changeSerialMode("MANUAL")}
                       />
                       <span>Choose exact serial(s)</span>
                     </label>

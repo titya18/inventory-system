@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSave, faClose } from "@fortawesome/free-solid-svg-icons";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 import { getAvailableTrackedItems, getBlockedTrackedItemReasons } from "@/api/invoice";
 import { QuotationDetailType, ProductTrackedItemType, BlockedTrackedItemReason } from "@/data_types/types";
 import { truncateNumber } from "@/helper/numberFormat";
@@ -253,6 +254,25 @@ const Modal: React.FC<ModalProps> = ({
   const taxMethod = watch("taxMethod") ?? "Include";
   const discountMethod = watch("discountMethod") ?? "Fixed";
 
+  // Remember the AUTO quantity so switching MANUAL -> AUTO restores it
+  // (MANUAL overwrites quantity with the selected-serial count, often 0).
+  const autoQtyRef = useRef<number>(1);
+  const changeSerialMode = (mode: "AUTO" | "MANUAL") => {
+    if (mode === serialSelectionMode) return;
+    if (mode === "MANUAL") {
+      const current = Number(watch("unitQty") ?? 0);
+      autoQtyRef.current = current > 0 ? current : 1;
+    } else {
+      const restoreQty = autoQtyRef.current > 0 ? autoQtyRef.current : 1;
+      setValue("unitQty", restoreQty as any, { shouldDirty: true, shouldValidate: true });
+      setValue("quantity", restoreQty as any, { shouldDirty: true, shouldValidate: true });
+      if (selectedUnitId) {
+        setValue("baseQty", computeBaseQtyLocal(selectedUnitId, restoreQty) as any, { shouldDirty: true, shouldValidate: true });
+      }
+    }
+    setSerialSelectionMode(mode);
+  };
+
   // MANUAL mode: qty follows selection count
   useEffect(() => {
     if (!isTrackedProduct) return;
@@ -355,7 +375,8 @@ const Modal: React.FC<ModalProps> = ({
       );
 
       if (isTrackedProduct && serialSelectionMode === "MANUAL" && selectedTrackedIds.length === 0) {
-        throw new Error("Please select at least one serial number.");
+        toast.error("Please select at least one serial number.");
+        return;
       }
 
       const payload: QuotationDetailType = {
@@ -561,7 +582,7 @@ const Modal: React.FC<ModalProps> = ({
                       <input
                         type="radio"
                         checked={serialSelectionMode === "AUTO"}
-                        onChange={() => setSerialSelectionMode("AUTO")}
+                        onChange={() => changeSerialMode("AUTO")}
                       />
                       <span>Auto take available serial(s)</span>
                     </label>
@@ -570,7 +591,7 @@ const Modal: React.FC<ModalProps> = ({
                       <input
                         type="radio"
                         checked={serialSelectionMode === "MANUAL"}
-                        onChange={() => setSerialSelectionMode("MANUAL")}
+                        onChange={() => changeSerialMode("MANUAL")}
                       />
                       <span>Choose exact serial(s)</span>
                     </label>

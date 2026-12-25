@@ -45014,3 +45014,71 @@ Unknown argument `packageId`. Did you mean `package`? Available options are mark
 2026-10-01 16:58:22 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
 2026-10-06 20:15:58 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
 2026-10-06 21:13:17 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-10-07 09:30:45 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-10-07 09:31:25 error: Login error 
+Invalid `prisma.user.findUnique()` invocation in
+D:\Citylink-Inventory-claude\backend\src\controllers\authController.ts:50:40
+
+  47 export const signIn = async(req: Request, res: Response): Promise<void> => {
+  48     const { email, password } = req.body;
+  49     try {
+→ 50         const user = await prisma.user.findUnique(
+Can't reach database server at `localhost:5432`
+
+Please make sure your database server is running at `localhost:5432`. PrismaClientInitializationError: 
+Invalid `prisma.user.findUnique()` invocation in
+D:\Citylink-Inventory-claude\backend\src\controllers\authController.ts:50:40
+
+  47 export const signIn = async(req: Request, res: Response): Promise<void> => {
+  48     const { email, password } = req.body;
+  49     try {
+→ 50         const user = await prisma.user.findUnique(
+Can't reach database server at `localhost:5432`
+
+Please make sure your database server is running at `localhost:5432`.
+    at $n.handleRequestError (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:121:7615)
+    at $n.handleAndLogRequestError (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:121:6623)
+    at $n.request (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:121:6307)
+    at async l (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:9633)
+    at async signIn (D:\Citylink-Inventory-claude\backend\src\controllers\authController.ts:50:22)
+2026-10-07 09:43:26 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-11-16 14:04:21 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-11-16 14:13:17 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:19 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:20 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:20 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:21 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:21 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:22 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:22 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:13:23 error: Error creating/updating invoice: Not enough tracked serials available for product 865050259407 Error: Not enough tracked serials available for product 865050259407
+    at <anonymous> (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:462:23)
+    at async Proxy._transactionWithCallback (D:\Citylink-Inventory-claude\backend\node_modules\@prisma\client\runtime\library.js:130:8000)
+    at async upsertInvoice (D:\Citylink-Inventory-claude\backend\src\controllers\invoiceController.ts:211:20)
+2026-11-16 14:25:46 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-11-16 16:15:36 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 
+2026-12-25 10:48:23 info: Exchange rate auto-sync job scheduled: daily at 08:00 Asia/Phnom_Penh 

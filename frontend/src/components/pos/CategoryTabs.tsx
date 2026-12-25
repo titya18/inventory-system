@@ -9,7 +9,7 @@ interface CategoryTabsProps {
 
 export const CategoryTabs = ({ categories, selectedCategory, onCategoryChange, productCounts = {} }: CategoryTabsProps) => {
   return (
-    <div className="flex gap-2 flex-wrap min-w-0">
+    <div className="flex gap-2 flex-wrap w-full min-w-0">
       {categories.map((cat) => {
         const isActive = selectedCategory === String(cat.id);
         const count = productCounts[String(cat.id)] ?? 0;
